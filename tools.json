@@ -1,0 +1,198 @@
+[
+ {
+  "name": "Tokens saved per call",
+  "unit": "tokens",
+  "fields": [
+   {
+    "label": "Context tokens",
+    "default": 120000.0
+   },
+   {
+    "label": "Compression kept (%)",
+    "default": 35.0
+   }
+  ],
+  "expr": "a*(1-b/100)"
+ },
+ {
+  "name": "Cost saved per call",
+  "unit": "\u20ac",
+  "fields": [
+   {
+    "label": "Tokens saved",
+    "default": 78000.0
+   },
+   {
+    "label": "Price per 1M tokens (\u20ac)",
+    "default": 3.0
+   }
+  ],
+  "expr": "a/1000000*b"
+ },
+ {
+  "name": "Monthly saving",
+  "unit": "\u20ac/month",
+  "fields": [
+   {
+    "label": "Saving per call (\u20ac)",
+    "default": 0.23
+   },
+   {
+    "label": "Calls per day",
+    "default": 400.0
+   },
+   {
+    "label": "Days",
+    "default": 30.0
+   }
+  ],
+  "expr": "a*b*c"
+ },
+ {
+  "name": "Context window headroom",
+  "unit": "tokens",
+  "fields": [
+   {
+    "label": "Window tokens",
+    "default": 200000.0
+   },
+   {
+    "label": "Used tokens",
+    "default": 135000.0
+   }
+  ],
+  "expr": "a-b"
+ },
+ {
+  "name": "Compression ratio needed",
+  "unit": "x",
+  "fields": [
+   {
+    "label": "Current tokens",
+    "default": 180000.0
+   },
+   {
+    "label": "Target tokens",
+    "default": 60000.0
+   }
+  ],
+  "expr": "a/b"
+ },
+ {
+  "name": "Sessions fitting budget",
+  "unit": "sessions",
+  "fields": [
+   {
+    "label": "Budget (\u20ac)",
+    "default": 50.0
+   },
+   {
+    "label": "Cost per session (\u20ac)",
+    "default": 0.42
+   }
+  ],
+  "expr": "a/b"
+ },
+ {
+  "name": "Tool output share",
+  "unit": "%",
+  "fields": [
+   {
+    "label": "Tool tokens",
+    "default": 90000.0
+   },
+   {
+    "label": "Total tokens",
+    "default": 140000.0
+   }
+  ],
+  "expr": "a/b*100"
+ },
+ {
+  "name": "Summary refresh interval",
+  "unit": "turns",
+  "fields": [
+   {
+    "label": "Turns total",
+    "default": 120.0
+   },
+   {
+    "label": "Summary every N turns",
+    "default": 15.0
+   }
+  ],
+  "expr": "a/b"
+ },
+ {
+  "name": "Cache hit saving",
+  "unit": "\u20ac/month",
+  "fields": [
+   {
+    "label": "Cached tokens per day",
+    "default": 2000000.0
+   },
+   {
+    "label": "Price per 1M (\u20ac)",
+    "default": 3.0
+   },
+   {
+    "label": "Cache discount (%)",
+    "default": 75.0
+   },
+   {
+    "label": "Days",
+    "default": 30.0
+   }
+  ],
+  "expr": "a/1000000*b*c/100*d"
+ },
+ {
+  "name": "Bytes to tokens estimate",
+  "unit": "tokens",
+  "fields": [
+   {
+    "label": "Bytes of text",
+    "default": 480000.0
+   },
+   {
+    "label": "Bytes per token",
+    "default": 4.0
+   }
+  ],
+  "expr": "a/b"
+ },
+ {
+  "name": "Context growth per hour",
+  "unit": "tokens/h",
+  "fields": [
+   {
+    "label": "Tokens per turn",
+    "default": 2500.0
+   },
+   {
+    "label": "Turns per hour",
+    "default": 40.0
+   }
+  ],
+  "expr": "a*b"
+ },
+ {
+  "name": "Hours until window full",
+  "unit": "hours",
+  "fields": [
+   {
+    "label": "Window tokens",
+    "default": 200000.0
+   },
+   {
+    "label": "Start tokens",
+    "default": 20000.0
+   },
+   {
+    "label": "Growth per hour",
+    "default": 100000.0
+   }
+  ],
+  "expr": "(a-b)/c"
+ }
+]
